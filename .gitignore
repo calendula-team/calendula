@@ -1,0 +1,22 @@
+# Build output
+target/
+build/
+dist/
+out/
+
+# Frontend
+node_modules/
+.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local environment and secrets
+.env
+*.env.local
+
+# Logs
+*.log
