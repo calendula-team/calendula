@@ -65,7 +65,9 @@ Review happens in layers, in this order:
    that module's owners.
 5. **Lead review**, only for critical areas: domain model, bookings and the exclusion constraint,
    security and authentication, migrations that change existing data.
-   [CODEOWNERS](.github/CODEOWNERS) requests it automatically.
+   [CODEOWNERS](.github/CODEOWNERS) requests it automatically for Booking and migrations.
+   For other critical areas, request the lead yourself until those packages exist and get
+   their own CODEOWNERS rule.
 
 Authors must be able to explain every line of their PR, including AI-generated code. If they
 can't, the PR goes back. Reply to every review comment; the reviewer resolves the thread.
@@ -89,8 +91,8 @@ Every PR ships with tests that prove the change works.
 - Real PostgreSQL through Testcontainers, never H2.
 - Every time-related feature has a test across a daylight saving change (Europe/Warsaw).
 - Test names describe behaviour: `rejectsBookingThatOverlapsExistingOne()`.
-- Coverage is reported by JaCoCo, with no threshold. Reviewers check that the important paths
-  are tested.
+- Coverage reporting with JaCoCo is planned (not set up yet) and will have no threshold.
+  Reviewers check that the important paths are tested.
 - A flaky test is fixed or deleted within a day, never left `@Disabled`.
 
 ## Code style
