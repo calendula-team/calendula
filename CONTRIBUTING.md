@@ -65,7 +65,7 @@ Review happens in layers, in this order:
    that module's owners.
 5. **Lead review**, only for critical areas: domain model, bookings and the exclusion constraint,
    security and authentication, migrations that change existing data.
-   [CODEOWNERS](.github/CODEOWNERS) requests it automatically for Booking and migrations.
+   [CODEOWNERS](.github/CODEOWNERS) requests it automatically for Booking (code and tests) and migrations.
    For other critical areas, request the lead yourself until those packages exist and get
    their own CODEOWNERS rule.
 

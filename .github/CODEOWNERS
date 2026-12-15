@@ -2,6 +2,7 @@
 # Module owner pairs are added here as they are assigned.
 
 /backend/src/main/java/app/calendula/booking/       @slade13
+/backend/src/test/java/app/calendula/booking/       @slade13
 /backend/src/main/resources/db/migration/            @slade13
 /backend/pom.xml                                     @slade13
 /.github/                                            @slade13
