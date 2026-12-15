@@ -1,0 +1,46 @@
+name: CLA
+
+# Asks every new contributor to sign CLA.md on their first pull request and
+# records signatures in signatures/cla.json on the cla-signatures branch.
+#
+# pull_request_target runs this workflow from main, never from the pull
+# request, so it is safe for pull requests from forks: no code from the pull
+# request is checked out or run here.
+on:
+  pull_request_target:
+    types: [opened, closed, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions:
+  actions: write # re-run the check after someone signs in a comment
+  contents: write # commit signatures to the cla-signatures branch
+  pull-requests: write # comment on the pull request and lock it after merge
+  statuses: write
+
+jobs:
+  cla:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request &&
+        (github.event.comment.body == 'recheck' ||
+         github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'))
+    steps:
+      # v2.6.1, pinned to a commit. The upstream repository is archived; see
+      # CONTRIBUTING.md for what to do if this action stops working.
+      - uses: contributor-assistant/github-action@ca4a40a7d1004f18d9960b404b97e5f30a505a08 # v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          path-to-document: https://github.com/calendula-team/calendula/blob/main/CLA.md
+          path-to-signatures: signatures/cla.json
+          # Not main: the main ruleset blocks direct pushes, so the bot could
+          # not commit there. This branch must exist before the first run.
+          branch: cla-signatures
+          # slade13 is the Maintainer, who receives the license. Bots cannot
+          # sign. "Claude" is the git author of commits that Claude Code makes
+          # for the Maintainer; it has no GitHub account to sign with.
+          allowlist: slade13,Claude,dependabot[bot],coderabbitai[bot],github-actions[bot]
+          signed-commit-message: "chore: record CLA signature of $contributorName in #$pullRequestNo"
+          create-file-commit-message: "chore: create CLA signatures file"

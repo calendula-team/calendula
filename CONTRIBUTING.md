@@ -4,6 +4,32 @@ Calendula is built by a team of students, each pair owning one module end to end
 These are the team's working rules. The architecture and code rules that AI assistants
 also follow are in [CLAUDE.md](CLAUDE.md); this file does not repeat them.
 
+## License and Contributor License Agreement
+
+Calendula is licensed under the [GNU AGPL-3.0](LICENSE). Before your first pull request can be
+merged, you sign the [Contributor License Agreement](CLA.md) (CLA). This applies to everyone,
+team members included. You keep the copyright in your work; the CLA lets the project lead
+relicense the project later (for example to offer a commercial license) and promises that your
+work stays available under the AGPL.
+
+Signing is automated:
+
+1. Open your pull request as usual. The CLA Assistant bot comments on it and the `cla` check
+   fails until you sign.
+2. Read [CLA.md](CLA.md), then post this comment on the pull request, exactly as written:
+   `I have read the CLA Document and I hereby sign the CLA`
+3. The bot records your signature in `signatures/cla.json` on the `cla-signatures` branch and
+   the `cla` check turns green. You sign once; later pull requests pass automatically.
+
+If the check does not update, comment `recheck`. Every commit in the pull request must be made
+with an email address linked to your GitHub account, or the bot cannot match it to your
+signature (check `git config user.email`).
+
+The bot is the [CLA Assistant Lite](https://github.com/contributor-assistant/github-action)
+GitHub Action, configured in [.github/workflows/cla.yml](.github/workflows/cla.yml). Its upstream
+repository is archived but the pinned release still works. If it ever stops working, replace
+it with a maintained fork; signatures already recorded in `signatures/cla.json` stay valid.
+
 ## Module ownership
 
 Each module has one owning pair that builds it end to end: migration, domain, REST endpoint,
@@ -53,8 +79,8 @@ We do not squash, so every commit on your branch ends up in `main`.
   `git rebase -i` before asking for review.
 - Before merging, bring the branch up to date: `git fetch origin && git rebase origin/main`,
   then `git push --force-with-lease`.
-- The `main` ruleset allows only merge commits and requires an up-to-date branch, a green
-  `backend` CI check and 1 approval.
+- The `main` ruleset allows only merge commits and requires an up-to-date branch, green
+  `backend` and `cla` checks and 1 approval.
 - Delete the branch after merging.
 
 ## Pull requests
