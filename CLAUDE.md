@@ -54,6 +54,7 @@ Run the formatter and the tests for what you changed before saying a task is don
 
 ## Working style for AI assistants
 
+- The team builds the backend first; the Angular frontend comes later, written by students who are learning Angular. On frontend tasks, explain Angular concepts as you go and prefer simple, idiomatic code over clever code.
 - Keep changes small and inside one module unless asked. If a change needs another module's public API to change, stop and say so; that module's owners decide.
 - Do not add new dependencies, services, message brokers or infrastructure without being asked. The project extracts services only for a concrete reason.
 - Explain non-obvious code in the PR description, not in long comments. The student author must be able to explain every line.

@@ -10,6 +10,15 @@ Each module has one owning pair that builds it end to end: migration, domain, RE
 Angular screen and tests. Pairs rotate every few weeks; the outgoing pair hands over with a
 short walkthrough and an updated module README.
 
+## Backend first, frontend later
+
+The team works mainly on the backend at the start: migrations, domain, REST endpoints and
+tests. Each module's API is finished and tested before its screen is built.
+
+The Angular frontend comes later. Students build it with AI help while taking an Angular course
+at the same time. AI-generated frontend code follows the same rule as any other code: the
+author must be able to explain every line.
+
 | Module | Java package | DB schema | Angular feature folder | Stage |
 | --- | --- | --- | --- | --- |
 | Business | `app.calendula.business` | `business` | `features/business` | 0 (reference module) |
