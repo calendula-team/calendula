@@ -58,7 +58,9 @@ Review happens in layers, in this order:
 
 1. **Author self-check:** the change works locally and is shown with tests and/or a demo.
 2. **CI green:** build, all tests, module boundary test and formatting.
-3. **AI review:** the AI review tool comments on the PR; the author answers or fixes every comment.
+3. **AI review:** [CodeRabbit](https://www.coderabbit.ai/) reviews every PR automatically
+   (configured in [.coderabbit.yaml](.coderabbit.yaml)); the author answers or fixes every
+   comment. Reply to it in the PR with `@coderabbitai` to ask questions.
 4. **Peer review:** one student from another pair approves. Changes in another module also need
    that module's owners.
 5. **Lead review**, only for critical areas: domain model, bookings and the exclusion constraint,

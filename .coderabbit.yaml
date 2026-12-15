@@ -1,0 +1,46 @@
+# CodeRabbit AI review, step 3 of the review process in CONTRIBUTING.md.
+# Reference: https://docs.coderabbit.ai/reference/configuration
+language: en-US
+
+reviews:
+  profile: chill
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!**/mvnw"
+    - "!**/mvnw.cmd"
+    - "!**/.mvn/**"
+    - "!**/package-lock.json"
+  path_instructions:
+    - path: "backend/src/main/java/**"
+      instructions: >-
+        Check the architecture rules in CLAUDE.md: a module may use only another module's
+        top-level package, no access to another module's tables, events are past-tense records
+        with IDs and minimal data, every query filters by businessId, times are Instant in UTC
+        and code uses an injected Clock instead of Instant.now(). No Lombok, constructor
+        injection only, controllers never return JPA entities.
+    - path: "backend/src/main/java/app/calendula/booking/**"
+      instructions: >-
+        Double bookings must be prevented by the PostgreSQL exclusion constraint, not only by
+        application checks. Ask for a concurrency test when booking logic changes.
+    - path: "backend/src/main/resources/db/migration/**"
+      instructions: >-
+        Migrations are versioned by UTC timestamp in one folder per module schema. A merged
+        migration must never be edited. Flag cross-schema foreign keys and missing business_id
+        columns.
+    - path: "backend/src/test/java/**"
+      instructions: >-
+        Tests use Testcontainers PostgreSQL, never H2. Time-related features need a daylight
+        saving test (Europe/Warsaw). Flag disabled or skipped tests.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "CLAUDE.md"
+      - "CONTRIBUTING.md"
