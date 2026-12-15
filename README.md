@@ -39,3 +39,13 @@ cd backend
 - `backend/src/main/resources/db/migration/<module>/` Flyway migrations, one folder per module.
 - `compose.yaml` local services.
 - `CLAUDE.md` conventions for people and AI assistants.
+
+## License
+
+Calendula is free software under the [GNU Affero General Public License v3.0](LICENSE)
+(AGPL-3.0-only). You may use, change and share it, including commercially. If you run a
+modified version as a network service, you must offer its source code to the users of that
+service.
+
+Contributions are accepted under the [Contributor License Agreement](CLA.md); see
+[CONTRIBUTING.md](CONTRIBUTING.md#license-and-contributor-license-agreement).
